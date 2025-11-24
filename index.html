@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stack | LIFO</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 20px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            border: none;
+            padding: 10px 15px;
+            background-color: navy;
+            color: white;
+        }
+
+        button:hover {
+            background-color: rgb(136, 136, 226);
+        }
+
+        #stack-container {
+            border: 2px solid rgb(3, 1, 32);
+            /* min-height: 100px; */
+            min-width: 130px;
+            display: inline-block;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px black;
+        }
+         /* #stack-container:hover{
+            box-shadow: 0 0 20px rgb(230, 128, 2);
+            transform: scale(0.7);
+            border: 5px soild white;
+            transition: all 0.5s ease-in-out;
+            min-width: 130px;
+         } */
+
+        .stack-item {
+            background-color: chocolate;
+            padding: 20px;
+            margin-top: 5px;
+            color: white;
+            font-weight: bolder;
+            font-size: 20px;
+        }
+        .stack-item:hover{
+            box-shadow: 0 0 20px rgb(230, 128, 2);
+            border: 5px soild white;
+            transition: all 0.5s ease-in-out;
+            
+         }
+    </style>
+    <script>
+        let stack = [];
+        let max = 5;
+
+        function spush() {
+            let ele = document.getElementById('myinput').value;
+            if (!ele) {
+                alert('Please enter a value...');
+            }
+            else if (stack.length >= max) {
+                alert('Stack is full!')
+            } else {
+                stack.push(ele)
+                document.getElementById('myinput').value = '';
+                updateStackDisplay()
+            }
+        }
+        function spop() {
+            if (stack.length === 0) {
+                alert('Stack is empty')
+            } else {
+                stack.pop();
+                updateStackDisplay()
+            }
+        }
+        function display() {
+            if (stack.length === 0) {
+                alert('Stack is empty! nothing to display')
+            } else {
+                alert('Stack Elements:' + stack.join(', '))
+            }
+        }
+
+        function updateStackDisplay() {
+            let mainDiv = document.getElementById('stack-container')
+            mainDiv.innerHTML = "";
+            for (let i = stack.length - 1; i >= 0; i--) {
+                let div = document.createElement('div')
+                div.className = 'stack-item'
+                div.innerText = stack[i]
+                mainDiv.appendChild(div)
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <h2 align="center">Stack Implementation</h2>
+    <hr>
+    <input type="text" placeholder="enter a value" id="myinput">
+    <button onclick="spush()">Push</button>
+    <button onclick="spop()">Pop</button>
+    <button onclick="display()">Display</button>
+    <br>
+    <br>
+    <div id="stack-container"></div>
+</body>
+
+</html>
